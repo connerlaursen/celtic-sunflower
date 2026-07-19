@@ -56,7 +56,6 @@ export default async function Home() {
         </a>
         <nav aria-label="Primary navigation">
           <a href="#finds">The finds</a>
-          <a href="#story">Our story</a>
           <a href="#visit">Come visit</a>
         </nav>
         <a className="header-cta" href="#visit">Plan a visit <span aria-hidden="true">↘</span></a>
@@ -118,33 +117,6 @@ export default async function Home() {
               <span className="find-card__line" />
             </article>
           ))}
-        </div>
-      </section>
-
-      <section className="story" id="story" aria-labelledby="story-title">
-        <div className="story__art" aria-hidden="true">
-          <div className="sun-disc">
-            <span>CS</span>
-          </div>
-          <p>rooted in wonder<br />gathered with care</p>
-          <span className="story__star story__star--one">✦</span>
-          <span className="story__star story__star--two">✺</span>
-          <span className="story__moon">☾</span>
-        </div>
-        <div className="story__copy">
-          <p className="eyebrow"><span>Our story</span></p>
-          <h2 id="story-title">A sunny little place to <em>linger.</em></h2>
-          <p className="story__lead">
-            The Celtic Sunflower is a love letter to cozy rooms, meaningful
-            objects, and the simple pleasure of finding exactly the right thing.
-          </p>
-          <p>
-            Tucked away in Ocean Shores, we gather an eclectic mix that feels
-            collected, never coordinated—old-soul textures beside playful new
-            pieces, practical comforts next to a touch of magic. Come browse
-            slowly. We hope you leave a little more inspired than you arrived.
-          </p>
-          <a className="text-link text-link--light" href="#visit">Come say hello <span aria-hidden="true">↘</span></a>
         </div>
       </section>
 
