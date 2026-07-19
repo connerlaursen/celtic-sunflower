@@ -58,7 +58,6 @@ export default async function Home() {
           <a href="#finds">The finds</a>
           <a href="#visit">Come visit</a>
         </nav>
-        <a className="header-cta" href="#visit">Plan a visit <span aria-hidden="true">↘</span></a>
       </header>
 
       <section className="hero" id="top">
