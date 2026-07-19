@@ -51,8 +51,7 @@ export default async function Home() {
 
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="The Celtic Sunflower home">
-          <span className="wordmark__mark" aria-hidden="true">✺</span>
-          <span>The Celtic Sunflower</span>
+          <img src="/logo-wordmark.png" alt="" aria-hidden="true" />
         </a>
         <nav aria-label="Primary navigation">
           <a href="#finds">The finds</a>
@@ -158,6 +157,16 @@ export default async function Home() {
         <div className="footer__sun" aria-hidden="true">✺</div>
         <p className="footer__name">The Celtic Sunflower</p>
         <p className="footer__tagline">Turning homes into havens one gift at a time.</p>
+        <nav className="footer__socials" aria-label="Follow The Celtic Sunflower">
+          <a href="https://www.instagram.com/thecelticsunflower/" target="_blank" rel="noreferrer">
+            <span><strong>Instagram</strong><small>@thecelticsunflower</small></span>
+            <i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://www.facebook.com/thecelticsunflower/" target="_blank" rel="noreferrer">
+            <span><strong>Facebook</strong><small>/thecelticsunflower</small></span>
+            <i aria-hidden="true">↗</i>
+          </a>
+        </nav>
         <div className="footer__bottom">
           <span>Ocean Shores, Washington</span>
           <span>Made with warmth &amp; a little wonder</span>
