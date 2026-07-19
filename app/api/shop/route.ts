@@ -2,7 +2,7 @@ import { getChatGPTUser } from "../../chatgpt-auth";
 import {
   DAYS,
   getPublicSettings,
-  isOwner,
+  isAdmin,
   updateSettings,
   type DayHours,
 } from "../../../db/site-settings";
@@ -16,8 +16,8 @@ export async function GET() {
 export async function PATCH(request: Request) {
   const user = await getChatGPTUser();
   if (!user) return Response.json({ error: "Sign in to continue." }, { status: 401 });
-  if (!(await isOwner(user.email))) {
-    return Response.json({ error: "This account is not the shop owner." }, { status: 403 });
+  if (!(await isAdmin(user.email))) {
+    return Response.json({ error: "This account does not have shopkeeper access." }, { status: 403 });
   }
 
   let payload: {

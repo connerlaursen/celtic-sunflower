@@ -112,24 +112,24 @@ export async function getPublicSettings(): Promise<PublicSettings> {
   }
 }
 
-export async function claimOwner(email: string) {
-  const db = await getBinding();
-  const normalizedEmail = email.trim().toLowerCase();
-  await db.prepare(
-    "UPDATE site_settings SET owner_email = ? WHERE id = ? AND (owner_email IS NULL OR owner_email = '')",
-  ).bind(normalizedEmail, 1).run();
-  const row = await db.prepare("SELECT owner_email FROM site_settings WHERE id = ?")
-    .bind(1)
-    .first<{ owner_email: string | null }>();
-  return row?.owner_email?.toLowerCase() === normalizedEmail;
+function configuredAdminEmails() {
+  const adminEmails = (env as typeof env & { ADMIN_EMAILS?: string }).ADMIN_EMAILS ?? "";
+  return adminEmails
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean);
 }
 
-export async function isOwner(email: string) {
+export async function isAdmin(email: string) {
+  const normalizedEmail = email.trim().toLowerCase();
+  if (configuredAdminEmails().includes(normalizedEmail)) return true;
+
+  // Preserve the account that originally set up the shopkeeper desk as a backup.
   const db = await getBinding();
   const row = await db.prepare("SELECT owner_email FROM site_settings WHERE id = ?")
     .bind(1)
     .first<{ owner_email: string | null }>();
-  return row?.owner_email?.toLowerCase() === email.trim().toLowerCase();
+  return row?.owner_email?.trim().toLowerCase() === normalizedEmail;
 }
 
 export async function updateSettings(input: {

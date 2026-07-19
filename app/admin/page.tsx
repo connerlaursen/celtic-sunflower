@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { chatGPTSignOutPath, requireChatGPTUser } from "../chatgpt-auth";
-import { claimOwner, getPublicSettings } from "../../db/site-settings";
+import { getPublicSettings, isAdmin } from "../../db/site-settings";
 import { AdminPanel } from "./AdminPanel";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default async function AdminPage() {
   const user = await requireChatGPTUser("/admin");
-  const owner = await claimOwner(user.email);
+  const authorized = await isAdmin(user.email);
   const settings = await getPublicSettings();
 
   return (
@@ -31,13 +31,13 @@ export default async function AdminPage() {
           <h1>Shopkeeper<br /><em>desk.</em></h1>
           <p>Keep the weekly hours current, or turn on a clear closure notice before weather, holidays, or a well-earned day away.</p>
         </div>
-        {owner ? (
+        {authorized ? (
           <AdminPanel initialSettings={settings} />
         ) : (
           <section className="admin-panel">
             <div className="admin-section" style={{ gridColumn: "1 / -1" }}>
-              <h2>This desk already has a shopkeeper.</h2>
-              <p>The signed-in account is not authorized to change the public site.</p>
+              <h2>This account does not have shopkeeper access.</h2>
+              <p>Sign in with an account on the shopkeeper access list to change the public site.</p>
               <a className="text-link" href="/">Return to the shop</a>
             </div>
           </section>
