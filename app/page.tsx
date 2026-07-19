@@ -51,7 +51,7 @@ export default async function Home() {
 
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="The Celtic Sunflower home">
-          <img src="/logo-wordmark.png" alt="" aria-hidden="true" />
+          <img src="/logo-full.png" alt="" aria-hidden="true" />
         </a>
         <nav aria-label="Primary navigation">
           <a href="#finds">The finds</a>
