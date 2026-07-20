@@ -76,7 +76,7 @@ export default async function Home() {
           </p>
           <div className="hero__actions">
             <a className="button button--primary" href="#finds">Wander through <span aria-hidden="true">→</span></a>
-            <a className="text-link" href="#visit">Today&apos;s hours <span aria-hidden="true">↓</span></a>
+            <a className="text-link text-link--borderless" href="#visit">Today&apos;s hours <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <p className="hero__motto">Turning homes into havens, one gift at a time</p>

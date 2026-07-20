@@ -111,6 +111,7 @@ button, input, textarea { font: inherit; }
 .button--primary { color: var(--cream); background: var(--ink); }
 .button--primary:hover { background: var(--ink-deep); }
 .text-link { display: inline-flex; align-items: center; gap: 13px; padding: 5px 0; border-bottom: 1px solid var(--gold); text-decoration: none; text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 600; }
+.text-link--borderless { border-bottom: 0; }
 .text-link span { transition: transform .2s ease; }
 .text-link:hover span { transform: translateY(2px); }
 .hero__motto { position: absolute; z-index: 1; left: 6vw; bottom: 24px; margin: 0; color: var(--ember); font-family: var(--serif); font-size: 16px; }
