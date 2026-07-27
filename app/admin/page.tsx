@@ -19,7 +19,7 @@ export default async function AdminPage() {
     <main className="admin-shell">
       <div className="admin-topbar">
         <a className="wordmark" href="/" aria-label="The Celtic Sunflower home">
-          <img src="/logo-wordmark.png" alt="" aria-hidden="true" />
+          <img src="/logo-wordmark-teal.png" alt="" aria-hidden="true" />
         </a>
         <div className="admin-user">
           <span>{user.displayName}</span>
