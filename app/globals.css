@@ -135,16 +135,21 @@ button, input, textarea { font: inherit; }
 .section-heading h2 { max-width: 810px; font-size: clamp(52px, 5.7vw, 84px); }
 .section-heading > p { margin: 0 0 5px; color: #456765; font-family: var(--serif); font-size: 17px; line-height: 1.65; }
 .finds-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(6,77,82,.35); }
-.find-card { min-height: 380px; padding: 30px 34px 36px; position: relative; border-right: 1px solid rgba(6,77,82,.35); transition: background .3s ease, transform .3s ease; }
+.find-card { min-height: 380px; padding: 30px 34px 36px; position: relative; display: block; color: inherit; border-right: 1px solid rgba(6,77,82,.35); text-decoration: none; transition: background .3s ease, transform .3s ease; }
 .find-card:first-child { border-left: 1px solid rgba(6,77,82,.35); }
 .find-card:hover { background: rgba(251,247,237,.5); transform: translateY(-6px); }
+.find-card--link { padding-bottom: 74px; cursor: pointer; }
+.find-card--link:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; background: rgba(251,247,237,.5); transform: translateY(-6px); }
 .find-card__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 80px; font-size: 11px; letter-spacing: .15em; }
 .find-card__top i { color: var(--gold); font-family: Georgia, serif; font-size: 31px; font-style: normal; }
 .mini-label { margin: 0 0 10px; color: var(--ember); text-transform: uppercase; letter-spacing: .2em; font-size: 10px; font-weight: 600; }
 .find-card h3 { margin: 0 0 16px; font-family: var(--serif); font-size: clamp(31px, 3vw, 44px); font-weight: 400; }
 .find-card > p:not(.mini-label) { max-width: 300px; margin: 0; color: #456765; font-family: var(--serif); font-size: 17px; line-height: 1.55; }
+.find-card__cta { position: absolute; left: 34px; bottom: 31px; display: inline-flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; }
+.find-card__cta > span { color: var(--gold); transition: transform .2s ease; }
+.find-card--link:hover .find-card__cta > span, .find-card--link:focus-visible .find-card__cta > span { transform: translate(3px, -3px); }
 .find-card__line { position: absolute; bottom: 0; left: 34px; right: 34px; height: 4px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
-.find-card:hover .find-card__line { transform: scaleX(1); }
+.find-card:hover .find-card__line, .find-card:focus-visible .find-card__line { transform: scaleX(1); }
 
 .visit { padding: 130px 6vw 150px; position: relative; overflow: hidden; }
 .visit::before { content: "☾"; position: absolute; left: -35px; bottom: 8%; color: rgba(216,140,0,.16); font-family: var(--serif); font-size: 200px; transform: rotate(-15deg); }
@@ -231,6 +236,7 @@ footer { padding: 82px 6vw 28px; text-align: center; color: var(--cream); backgr
   .hero__wash { background: linear-gradient(90deg, rgba(251,247,237,.98) 0, rgba(251,247,237,.88) 48%, rgba(251,247,237,.2) 100%); }
   .section-heading { grid-template-columns: 1fr; gap: 28px; }
   .find-card { padding-inline: 24px; }
+  .find-card__cta { left: 24px; }
   .visit__grid { grid-template-columns: 1fr; max-width: 640px; }
   .location-card { min-height: 390px; }
 }

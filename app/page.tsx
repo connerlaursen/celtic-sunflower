@@ -16,6 +16,8 @@ const finds = [
     title: "Storied homewares",
     text: "Warm, useful pieces with patina, personality, and a little something unexpected.",
     symbol: "✦",
+    href: "https://store.thecelticsunflower.com/",
+    cta: "Shop the storefront",
   },
   {
     number: "02",
@@ -103,18 +105,38 @@ export default async function Home() {
           <p>New treasures drift in often. The delight is in never quite knowing what you&apos;ll find.</p>
         </div>
         <div className="finds-grid">
-          {finds.map((item) => (
-            <article className="find-card" key={item.number}>
-              <div className="find-card__top">
-                <span>{item.number}</span>
-                <i aria-hidden="true">{item.symbol}</i>
-              </div>
-              <p className="mini-label">{item.eyebrow}</p>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <span className="find-card__line" />
-            </article>
-          ))}
+          {finds.map((item) => {
+            const content = (
+              <>
+                <div className="find-card__top">
+                  <span>{item.number}</span>
+                  <i aria-hidden="true">{item.symbol}</i>
+                </div>
+                <p className="mini-label">{item.eyebrow}</p>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                {item.cta && (
+                  <span className="find-card__cta">
+                    {item.cta} <span aria-hidden="true">↗</span>
+                  </span>
+                )}
+                <span className="find-card__line" />
+              </>
+            );
+
+            return item.href ? (
+              <a
+                className="find-card find-card--link"
+                href={item.href}
+                key={item.number}
+                aria-label={`${item.cta}: ${item.title}`}
+              >
+                {content}
+              </a>
+            ) : (
+              <article className="find-card" key={item.number}>{content}</article>
+            );
+          })}
         </div>
       </section>
 
