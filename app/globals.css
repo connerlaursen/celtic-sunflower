@@ -195,6 +195,54 @@ footer { padding: 82px 6vw 28px; text-align: center; color: var(--cream); backgr
 .footer__bottom > :last-child { justify-self: end; }
 .footer__bottom a { text-underline-offset: 4px; }
 
+/* Gallery */
+.gallery-page { overflow: hidden; }
+.gallery-hero {
+  min-height: 630px;
+  padding: 112px 22px 105px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 14% 18%, rgba(239,179,40,.13) 0 2px, transparent 3px),
+    radial-gradient(circle at 87% 72%, rgba(223,86,54,.1) 0 3px, transparent 4px),
+    linear-gradient(135deg, #fbf7ed 0%, #f6ecd9 100%);
+  text-align: center;
+}
+.gallery-hero::before { content: "☾"; position: absolute; left: 7vw; bottom: 5%; color: rgba(119,120,76,.12); font-family: var(--serif); font-size: clamp(150px, 20vw, 290px); transform: rotate(-18deg); }
+.gallery-hero::after { content: "✦"; position: absolute; right: 10vw; top: 20%; color: var(--ember); font-size: 28px; opacity: .75; }
+.gallery-hero .orbit-mark { margin-bottom: 38px; }
+.gallery-hero h1, .gallery-showcase h2, .gallery-growing h2 { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; line-height: .95; }
+.gallery-hero h1 { max-width: 900px; font-size: clamp(68px, 8vw, 116px); }
+.gallery-hero h1 em, .gallery-showcase h2 em, .gallery-growing h2 em { color: var(--gold); font-weight: 400; }
+.gallery-hero > p:not(.eyebrow) { max-width: 650px; margin: 30px auto 28px; color: #456765; font-family: var(--serif); font-size: 20px; line-height: 1.65; }
+
+.gallery-showcase { padding: 125px 6vw 145px; display: grid; grid-template-columns: minmax(260px, .66fr) minmax(440px, 1.34fr); align-items: center; gap: clamp(55px, 8vw, 130px); background: #efe4ce; border-bottom: 1px solid var(--line); }
+.gallery-showcase__intro { max-width: 470px; }
+.gallery-showcase__intro h2 { font-size: clamp(54px, 5.4vw, 82px); }
+.gallery-showcase__intro > p:last-child { margin: 32px 0 0; color: #456765; font-family: var(--serif); font-size: 18px; line-height: 1.7; }
+.gallery-feature { margin: 0; }
+.gallery-feature__frame { padding: 18px; position: relative; background: var(--paper); border: 1px solid rgba(6,77,82,.25); box-shadow: 0 30px 80px rgba(41,53,44,.16); transform: rotate(.65deg); }
+.gallery-feature__frame::before { content: ""; position: absolute; inset: 8px; z-index: 1; pointer-events: none; border: 1px solid rgba(216,140,0,.42); }
+.gallery-feature img { width: 100%; max-height: 900px; aspect-ratio: 3 / 4; display: block; object-fit: cover; }
+.gallery-feature__number { width: 54px; height: 54px; position: absolute; z-index: 2; top: 34px; right: 34px; display: grid; place-items: center; color: var(--cream); background: var(--ink); border-radius: 50%; font-size: 11px; font-weight: 600; letter-spacing: .16em; }
+.gallery-feature figcaption { margin-top: 24px; padding: 0 8px; display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 28px; }
+.gallery-feature figcaption span { color: var(--ember); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; white-space: nowrap; }
+.gallery-feature figcaption p { margin: 0; color: #456765; font-family: var(--serif); font-size: 16px; line-height: 1.6; }
+
+.gallery-growing { padding: 125px 22px 135px; position: relative; text-align: center; overflow: hidden; }
+.gallery-growing::before, .gallery-growing::after { content: "✦"; position: absolute; color: var(--gold); opacity: .7; }
+.gallery-growing::before { left: 11vw; top: 36%; font-size: 28px; }
+.gallery-growing::after { right: 12vw; bottom: 27%; color: var(--ember); font-size: 17px; }
+.gallery-growing__sun { margin-bottom: 30px; color: var(--gold); font-family: Georgia, serif; font-size: 44px; }
+.gallery-growing h2 { font-size: clamp(52px, 6vw, 88px); }
+.gallery-growing > p:not(.eyebrow) { max-width: 650px; margin: 34px auto 38px; color: #456765; font-family: var(--serif); font-size: 18px; line-height: 1.7; }
+.gallery-growing__actions { display: flex; align-items: center; justify-content: center; gap: 30px; }
+
 /* Shopkeeper admin */
 .admin-shell { min-height: 100vh; padding: 38px clamp(20px, 5vw, 72px) 80px; background: #efe4ce; }
 .admin-topbar { max-width: 980px; margin: 0 auto 54px; display: flex; justify-content: space-between; align-items: center; }
@@ -239,6 +287,9 @@ footer { padding: 82px 6vw 28px; text-align: center; color: var(--cream); backgr
   .find-card__cta { left: 24px; }
   .visit__grid { grid-template-columns: 1fr; max-width: 640px; }
   .location-card { min-height: 390px; }
+  .gallery-showcase { grid-template-columns: 1fr; }
+  .gallery-showcase__intro { max-width: 680px; }
+  .gallery-feature { width: min(100%, 650px); justify-self: center; }
 }
 
 @media (max-width: 640px) {
@@ -270,6 +321,23 @@ footer { padding: 82px 6vw 28px; text-align: center; color: var(--cream); backgr
   .hours-card, .location-card { padding: 38px 25px; }
   .footer__socials { grid-template-columns: 1fr; margin-bottom: 50px; }
   .footer__bottom { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .gallery-hero { min-height: 590px; padding: 90px 22px 82px; }
+  .gallery-hero::before { left: -45px; }
+  .gallery-hero::after { right: 28px; top: 18%; font-size: 20px; }
+  .gallery-hero h1 { font-size: 58px; }
+  .gallery-hero > p:not(.eyebrow) { font-size: 17px; }
+  .gallery-showcase { padding: 82px 22px 95px; gap: 52px; }
+  .gallery-showcase__intro h2 { font-size: 51px; }
+  .gallery-showcase__intro > p:last-child { font-size: 17px; }
+  .gallery-feature__frame { padding: 10px; transform: none; }
+  .gallery-feature__frame::before { inset: 5px; }
+  .gallery-feature__number { width: 46px; height: 46px; top: 22px; right: 22px; }
+  .gallery-feature figcaption { grid-template-columns: 1fr; gap: 7px; }
+  .gallery-growing { padding: 95px 22px 105px; }
+  .gallery-growing::before, .gallery-growing::after { display: none; }
+  .gallery-growing h2 { font-size: 49px; }
+  .gallery-growing > p:not(.eyebrow) { font-size: 17px; }
+  .gallery-growing__actions { align-items: center; flex-direction: column; gap: 18px; }
   .admin-shell { padding-inline: 16px; }
   .admin-topbar { align-items: flex-start; gap: 20px; }
   .admin-user { align-items: flex-end; flex-direction: column; gap: 5px; text-align: right; }

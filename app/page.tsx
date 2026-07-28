@@ -25,6 +25,8 @@ const finds = [
     title: "Gifts with heart",
     text: "Thoughtful finds for birthdays, thank-yous, fresh starts, and just-because days.",
     symbol: "❋",
+    href: "/gallery",
+    cta: "Visit the gallery",
   },
   {
     number: "03",
@@ -90,9 +92,9 @@ export default async function Home() {
         <p className="eyebrow eyebrow--center"><span>Come in curious</span></p>
         <h2 id="intro-title">A shop for the <em>beautifully</em><br />unexpected.</h2>
         <p>
-          We believe a home should tell your story—and the best gifts feel like
-          they could only belong to one person. Our shelves are full of pieces
-          chosen for their charm, warmth, wit, and wonderful imperfections.
+          Some of the pieces on our shelves are crafted in small lots by
+          wonderful women. We&apos;re proud to support women entrepreneurs and
+          share the creativity, care, and stories behind their work.
         </p>
       </section>
 
