@@ -60,11 +60,6 @@ const galleryItems = [
     label: "Garden magic",
   },
   {
-    src: "/gallery/shop-interior.webp",
-    alt: "A wide view across the gift-filled interior of The Celtic Sunflower",
-    label: "Inside the shop",
-  },
-  {
     src: "/gallery/shop-interior-wide.webp",
     alt: "A panoramic view of the shop's displays and bright windows",
     label: "Room to wander",
@@ -140,7 +135,6 @@ export default function GalleryPage() {
                 height="1800"
                 decoding="async"
               />
-              <span className="gallery-feature__number" aria-hidden="true">01</span>
             </a>
             <figcaption>
               <span>Our storefront</span>
@@ -163,7 +157,6 @@ export default function GalleryPage() {
                 height="1800"
                 decoding="async"
               />
-              <span className="gallery-feature__number" aria-hidden="true">02</span>
             </a>
             <figcaption>
               <span>Come on in</span>
@@ -187,7 +180,7 @@ export default function GalleryPage() {
         </div>
 
         <div className="gallery-grid">
-          {galleryItems.map((item, index) => (
+          {galleryItems.map((item) => (
             <figure className="gallery-tile" key={item.src}>
               <a
                 className="gallery-tile__image"
@@ -206,7 +199,6 @@ export default function GalleryPage() {
                 />
               </a>
               <figcaption>
-                <span aria-hidden="true">{String(index + 3).padStart(2, "0")}</span>
                 <p>{item.label}</p>
               </figcaption>
             </figure>

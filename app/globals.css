@@ -305,7 +305,6 @@ footer { padding: 82px 6vw 28px; text-align: center; color: var(--cream); backgr
 .gallery-feature__frame::before { content: ""; position: absolute; inset: 8px; z-index: 1; pointer-events: none; border: 1px solid rgba(216,140,0,.42); }
 .gallery-feature img { width: 100%; aspect-ratio: 3 / 4; display: block; object-fit: cover; transition: transform .45s ease; }
 .gallery-feature__frame:hover img, .gallery-feature__frame:focus-visible img { transform: scale(1.015); }
-.gallery-feature__number { width: 54px; height: 54px; position: absolute; z-index: 2; top: 34px; right: 34px; display: grid; place-items: center; color: var(--cream); background: var(--ink); border-radius: 50%; font-size: 11px; font-weight: 600; letter-spacing: .16em; }
 .gallery-feature figcaption { margin-top: 24px; padding: 0 8px; display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 28px; }
 .gallery-feature figcaption span { color: var(--ember); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; white-space: nowrap; }
 .gallery-feature figcaption p { margin: 0; color: #456765; font-family: var(--serif); font-size: 16px; line-height: 1.6; }
@@ -321,8 +320,7 @@ footer { padding: 82px 6vw 28px; text-align: center; color: var(--cream); backgr
 .gallery-tile:nth-child(4n + 3) .gallery-tile__image { background: #e5e1c7; }
 .gallery-tile img { width: 100%; height: auto; display: block; transition: transform .45s ease; }
 .gallery-tile__image:hover img, .gallery-tile__image:focus-visible img { transform: scale(1.012); }
-.gallery-tile figcaption { padding: 14px 5px 0; display: flex; align-items: baseline; gap: 14px; }
-.gallery-tile figcaption span { color: var(--ember); font-size: 9px; font-weight: 600; letter-spacing: .18em; }
+.gallery-tile figcaption { padding: 14px 5px 0; }
 .gallery-tile figcaption p { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 16px; }
 
 .gallery-growing { padding: 125px 22px 135px; position: relative; text-align: center; overflow: hidden; }
@@ -472,7 +470,6 @@ footer { padding: 82px 6vw 28px; text-align: center; color: var(--cream); backgr
   .gallery-feature__frame { padding: 10px; transform: none; }
   .gallery-feature--secondary .gallery-feature__frame { transform: none; }
   .gallery-feature__frame::before { inset: 5px; }
-  .gallery-feature__number { width: 46px; height: 46px; top: 22px; right: 22px; }
   .gallery-feature figcaption { grid-template-columns: 1fr; gap: 7px; }
   .gallery-collection { padding: 88px 18px 100px; }
   .gallery-collection__heading { margin-bottom: 52px; }
