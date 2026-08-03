@@ -84,10 +84,10 @@ export default function AboutPage() {
           <h2 id="about-story-title">A place to find something that feels like <em>you.</em></h2>
           <div className="about-story__columns">
             <p>
-              The Celtic Sunflower is a small gift and home shop tucked into
-              The Boardwalk Shops in Ocean Shores. It is made for people who
-              still love the pleasure of browsing slowly and discovering the
-              one thing they did not know they were looking for.
+              Welcome to The Celtic Sunflower—a haven of thoughtfully curated
+              treasures and gifts from small-batch, woman-owned brands. Explore
+              our collection of cards, teas, soaps, candles, and so much more.
+              Stop by and discover something truly special.
             </p>
             <p>
               Rather than filling the shelves with more of the same, the shop
