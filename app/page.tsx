@@ -30,10 +30,12 @@ const finds = [
   },
   {
     number: "03",
-    eyebrow: "For the curious",
-    title: "Tiny treasures",
-    text: "Whimsical objects, coastal curiosities, and details that make a room feel like yours.",
+    eyebrow: "Behind the sunflower",
+    title: "Our story",
+    text: "Meet the heart behind the shop and discover the care woven into every shelf.",
     symbol: "☾",
+    href: "/about",
+    cta: "Read our story",
   },
 ];
 

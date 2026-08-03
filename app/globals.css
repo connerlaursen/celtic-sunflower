@@ -195,6 +195,78 @@ footer { padding: 82px 6vw 28px; text-align: center; color: var(--cream); backgr
 .footer__bottom > :last-child { justify-self: end; }
 .footer__bottom a { text-underline-offset: 4px; }
 
+/* About */
+.about-page { overflow: hidden; }
+.about-hero {
+  min-height: 740px;
+  padding: 100px 6vw 120px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(420px, .92fr) minmax(440px, 1.08fr);
+  align-items: center;
+  gap: clamp(70px, 10vw, 155px);
+  overflow: hidden;
+  background: #efe4ce;
+  border-bottom: 1px solid var(--line);
+}
+.about-hero::before { content: "☾"; position: absolute; left: -55px; bottom: -90px; color: rgba(119,120,76,.12); font-family: var(--serif); font-size: 270px; transform: rotate(-18deg); }
+.about-hero::after { content: "✦"; position: absolute; top: 13%; right: 7vw; color: var(--ember); font-size: 22px; }
+.about-hero__copy { position: relative; z-index: 1; }
+.about-hero__copy .orbit-mark { margin: 0 0 46px 20px; }
+.about-hero h1, .about-story h2, .about-owner h2, .about-values h2, .about-visit h2 { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; line-height: .95; }
+.about-hero h1 { font-size: clamp(66px, 7vw, 108px); }
+.about-hero h1 em, .about-story h2 em, .about-owner h2 em, .about-values h2 em, .about-visit h2 em { color: var(--gold); font-weight: 400; }
+.about-hero__copy > p:not(.eyebrow) { max-width: 530px; margin: 32px 0 31px; color: #456765; font-family: var(--serif); font-size: 20px; line-height: 1.65; }
+.about-hero__portrait { width: min(100%, 570px); margin: 0; justify-self: end; position: relative; z-index: 1; }
+.about-photo-frame { padding: 16px; position: relative; background: var(--paper); border: 1px solid rgba(6,77,82,.25); box-shadow: 0 30px 80px rgba(41,53,44,.16); transform: rotate(.6deg); }
+.about-photo-frame::before { content: ""; position: absolute; inset: 8px; z-index: 1; pointer-events: none; border: 1px solid rgba(216,140,0,.45); }
+.about-photo-frame img { width: 100%; aspect-ratio: 3 / 4; display: block; object-fit: cover; }
+.about-photo-frame__mark { width: 60px; height: 60px; position: absolute; z-index: 2; right: 32px; bottom: 32px; display: grid; place-items: center; color: var(--cream); background: var(--ink); border-radius: 50%; font-family: Georgia, serif; font-size: 27px; }
+.about-hero__portrait figcaption { margin-top: 23px; padding: 0 8px; display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 26px; }
+.about-hero__portrait figcaption span { color: var(--ember); font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; white-space: nowrap; }
+.about-hero__portrait figcaption p { margin: 0; color: #456765; font-family: var(--serif); font-size: 15px; line-height: 1.55; }
+
+.about-story { padding: 135px 7vw 150px; display: grid; grid-template-columns: minmax(150px, .3fr) minmax(0, 1.7fr); gap: clamp(55px, 8vw, 135px); border-bottom: 1px solid var(--line); }
+.about-story__number { padding-top: 5px; display: flex; flex-direction: column; gap: 80px; color: var(--ember); font-size: 11px; letter-spacing: .18em; }
+.about-story__number::after { content: ""; width: 1px; height: 115px; background: var(--gold); }
+.about-story__number i { color: var(--gold); font-family: Georgia, serif; font-size: 28px; font-style: normal; }
+.about-story__copy { max-width: 1180px; }
+.about-story h2 { max-width: 950px; font-size: clamp(58px, 6.6vw, 98px); }
+.about-story__columns { margin-top: 55px; display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(40px, 7vw, 105px); }
+.about-story__columns p { margin: 0; color: #456765; font-family: var(--serif); font-size: 18px; line-height: 1.75; }
+
+.about-owner { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(420px, .92fr); color: var(--cream); background: var(--ink); }
+.about-owner__image { min-height: 720px; position: relative; overflow: hidden; }
+.about-owner__image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 68%, rgba(6,77,82,.6) 100%); }
+.about-owner__image img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.about-owner__image > span { position: absolute; z-index: 1; left: 45px; bottom: 38px; color: var(--cream); font-family: var(--serif); font-size: 15px; line-height: 1.5; }
+.about-owner__copy { padding: clamp(85px, 9vw, 145px) clamp(48px, 7vw, 110px); display: flex; flex-direction: column; justify-content: center; }
+.about-owner__copy .eyebrow { color: var(--gold-soft); }
+.about-owner h2 { font-size: clamp(54px, 5.4vw, 82px); }
+.about-owner__copy > p:not(.eyebrow) { margin: 30px 0 0; color: rgba(248,241,227,.76); font-family: var(--serif); font-size: 18px; line-height: 1.7; }
+.about-owner blockquote { margin: 48px 0 0; padding: 28px 0 0; border-top: 1px solid rgba(248,241,227,.2); color: var(--gold-soft); font-family: var(--serif); font-size: 20px; line-height: 1.55; }
+
+.about-values { padding: 125px 6vw 145px; background: #efe4ce; border-bottom: 1px solid var(--line); }
+.about-values__heading { margin-bottom: 72px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(270px, .65fr); align-items: end; gap: 9vw; }
+.about-values h2 { font-size: clamp(56px, 6vw, 88px); }
+.about-values__heading > p { max-width: 430px; margin: 0 0 5px; color: #456765; font-family: var(--serif); font-size: 18px; line-height: 1.7; }
+.about-values__grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(6,77,82,.35); }
+.about-value { min-height: 330px; padding: 30px 34px 40px; border-right: 1px solid rgba(6,77,82,.35); }
+.about-value:first-child { border-left: 1px solid rgba(6,77,82,.35); }
+.about-value > div { margin-bottom: 78px; display: flex; align-items: center; justify-content: space-between; color: var(--ember); font-size: 10px; letter-spacing: .18em; }
+.about-value i { color: var(--gold); font-family: Georgia, serif; font-size: 29px; font-style: normal; }
+.about-value h3 { margin: 0 0 17px; font-family: var(--serif); font-size: clamp(30px, 3vw, 42px); font-weight: 400; line-height: 1.05; }
+.about-value > p { max-width: 330px; margin: 0; color: #456765; font-family: var(--serif); font-size: 17px; line-height: 1.6; }
+
+.about-visit { padding: 125px 22px 135px; position: relative; text-align: center; overflow: hidden; }
+.about-visit::before, .about-visit::after { content: "✦"; position: absolute; color: var(--gold); opacity: .75; }
+.about-visit::before { left: 10vw; top: 34%; font-size: 28px; }
+.about-visit::after { right: 11vw; bottom: 24%; color: var(--ember); font-size: 17px; }
+.about-visit__sun { margin-bottom: 30px; color: var(--gold); font-family: Georgia, serif; font-size: 44px; }
+.about-visit h2 { font-size: clamp(54px, 6vw, 90px); }
+.about-visit > p:not(.eyebrow) { max-width: 650px; margin: 34px auto 38px; color: #456765; font-family: var(--serif); font-size: 18px; line-height: 1.7; }
+.about-visit__actions { display: flex; align-items: center; justify-content: center; gap: 30px; }
+
 /* Gallery */
 .gallery-page { overflow: hidden; }
 .gallery-hero {
@@ -312,6 +384,20 @@ footer { padding: 82px 6vw 28px; text-align: center; color: var(--cream); backgr
   .gallery-feature { width: 100%; justify-self: center; }
   .gallery-collection__heading { grid-template-columns: 1fr; align-items: start; gap: 30px; }
   .gallery-collection__heading > p { max-width: 680px; }
+  .about-hero { grid-template-columns: 1fr; gap: 80px; }
+  .about-hero__portrait { width: min(100%, 650px); justify-self: center; }
+  .about-story { grid-template-columns: 1fr; gap: 45px; }
+  .about-story__number { flex-direction: row; align-items: center; gap: 22px; }
+  .about-story__number::after { width: 80px; height: 1px; order: 2; }
+  .about-story__number i { order: 3; }
+  .about-owner { grid-template-columns: 1fr; }
+  .about-owner__image { min-height: 540px; }
+  .about-owner__image::after { background: linear-gradient(0deg, rgba(6,77,82,.35), transparent 35%); }
+  .about-values__heading { grid-template-columns: 1fr; gap: 28px; }
+  .about-values__heading > p { max-width: 650px; }
+  .about-values__grid { grid-template-columns: 1fr; border: 0; }
+  .about-value, .about-value:first-child { min-height: 0; border: 1px solid rgba(6,77,82,.35); border-bottom: 0; }
+  .about-value:last-child { border-bottom: 1px solid rgba(6,77,82,.35); }
 }
 
 @media (max-width: 640px) {
@@ -343,6 +429,36 @@ footer { padding: 82px 6vw 28px; text-align: center; color: var(--cream); backgr
   .hours-card, .location-card { padding: 38px 25px; }
   .footer__socials { grid-template-columns: 1fr; margin-bottom: 50px; }
   .footer__bottom { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .about-hero { min-height: 0; padding: 82px 22px 90px; gap: 58px; }
+  .about-hero::before { left: -90px; bottom: -60px; font-size: 210px; }
+  .about-hero::after { right: 25px; top: 9%; font-size: 18px; }
+  .about-hero__copy .orbit-mark { margin: 0 auto 40px; }
+  .about-hero h1 { font-size: 57px; }
+  .about-hero__copy > p:not(.eyebrow) { font-size: 17px; }
+  .about-photo-frame { padding: 10px; transform: none; }
+  .about-photo-frame::before { inset: 5px; }
+  .about-photo-frame__mark { width: 48px; height: 48px; right: 20px; bottom: 20px; font-size: 22px; }
+  .about-hero__portrait figcaption { grid-template-columns: 1fr; gap: 7px; }
+  .about-story { padding: 90px 22px 100px; }
+  .about-story h2 { font-size: 52px; }
+  .about-story__columns { margin-top: 42px; grid-template-columns: 1fr; gap: 28px; }
+  .about-story__columns p { font-size: 17px; }
+  .about-owner__image { min-height: 370px; }
+  .about-owner__image > span { left: 22px; bottom: 22px; font-size: 13px; }
+  .about-owner__copy { padding: 88px 22px 96px; }
+  .about-owner h2 { font-size: 50px; }
+  .about-owner__copy > p:not(.eyebrow) { font-size: 17px; }
+  .about-values { padding: 90px 22px 100px; }
+  .about-values__heading { margin-bottom: 52px; }
+  .about-values h2 { font-size: 51px; }
+  .about-values__heading > p { font-size: 17px; }
+  .about-value { padding-inline: 25px; }
+  .about-value > div { margin-bottom: 50px; }
+  .about-visit { padding: 95px 22px 105px; }
+  .about-visit::before, .about-visit::after { display: none; }
+  .about-visit h2 { font-size: 49px; }
+  .about-visit > p:not(.eyebrow) { font-size: 17px; }
+  .about-visit__actions { align-items: center; flex-direction: column; gap: 18px; }
   .gallery-hero { min-height: 590px; padding: 90px 22px 82px; }
   .gallery-hero::before { left: -45px; }
   .gallery-hero::after { right: 28px; top: 18%; font-size: 20px; }
