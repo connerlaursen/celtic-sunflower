@@ -16,7 +16,7 @@ const finds = [
     title: "Storied homewares",
     text: "Warm, useful pieces with patina, personality, and a little something unexpected.",
     symbol: "✦",
-    href: "https://store.thecelticsunflower.com/",
+    href: "https://thecelticsunflower.square.site/",
     cta: "Shop the storefront",
   },
   {
