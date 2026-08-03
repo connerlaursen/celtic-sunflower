@@ -213,9 +213,9 @@ footer { padding: 82px 6vw 28px; text-align: center; color: var(--cream); backgr
 .about-hero::after { content: "✦"; position: absolute; top: 13%; right: 7vw; color: var(--ember); font-size: 22px; }
 .about-hero__copy { position: relative; z-index: 1; }
 .about-hero__copy .orbit-mark { margin: 0 0 46px 20px; }
-.about-hero h1, .about-story h2, .about-owner h2, .about-values h2, .about-visit h2 { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; line-height: .95; }
+.about-hero h1, .about-story h2, .about-owner h2, .about-pups h2, .about-values h2, .about-visit h2 { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; line-height: .95; }
 .about-hero h1 { font-size: clamp(66px, 7vw, 108px); }
-.about-hero h1 em, .about-story h2 em, .about-owner h2 em, .about-values h2 em, .about-visit h2 em { color: var(--gold); font-weight: 400; }
+.about-hero h1 em, .about-story h2 em, .about-owner h2 em, .about-pups h2 em, .about-values h2 em, .about-visit h2 em { color: var(--gold); font-weight: 400; }
 .about-hero__copy > p:not(.eyebrow) { max-width: 530px; margin: 32px 0 31px; color: #456765; font-family: var(--serif); font-size: 20px; line-height: 1.65; }
 .about-hero__portrait { width: min(100%, 570px); margin: 0; justify-self: end; position: relative; z-index: 1; }
 .about-photo-frame { padding: 16px; position: relative; background: var(--paper); border: 1px solid rgba(6,77,82,.25); box-shadow: 0 30px 80px rgba(41,53,44,.16); transform: rotate(.6deg); }
@@ -238,13 +238,26 @@ footer { padding: 82px 6vw 28px; text-align: center; color: var(--cream); backgr
 .about-owner { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(420px, .92fr); color: var(--cream); background: var(--ink); }
 .about-owner__image { min-height: 720px; position: relative; overflow: hidden; }
 .about-owner__image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 68%, rgba(6,77,82,.6) 100%); }
-.about-owner__image img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.about-owner__image img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 36%; }
 .about-owner__image > span { position: absolute; z-index: 1; left: 45px; bottom: 38px; color: var(--cream); font-family: var(--serif); font-size: 15px; line-height: 1.5; }
 .about-owner__copy { padding: clamp(85px, 9vw, 145px) clamp(48px, 7vw, 110px); display: flex; flex-direction: column; justify-content: center; }
 .about-owner__copy .eyebrow { color: var(--gold-soft); }
 .about-owner h2 { font-size: clamp(54px, 5.4vw, 82px); }
 .about-owner__copy > p:not(.eyebrow) { margin: 30px 0 0; color: rgba(248,241,227,.76); font-family: var(--serif); font-size: 18px; line-height: 1.7; }
 .about-owner blockquote { margin: 48px 0 0; padding: 28px 0 0; border-top: 1px solid rgba(248,241,227,.2); color: var(--gold-soft); font-family: var(--serif); font-size: 20px; line-height: 1.55; }
+
+.about-pups { padding: 125px 7vw 140px; display: grid; grid-template-columns: minmax(360px, .82fr) minmax(420px, 1.18fr); align-items: center; gap: clamp(70px, 10vw, 150px); background: var(--paper); border-bottom: 1px solid var(--line); }
+.about-pups__copy { max-width: 560px; }
+.about-pups h2 { font-size: clamp(58px, 6vw, 90px); }
+.about-pups__copy > p:not(.eyebrow) { margin: 30px 0 0; color: #456765; font-family: var(--serif); font-size: 18px; line-height: 1.7; }
+.about-pups__portrait { width: min(100%, 610px); margin: 0; justify-self: end; }
+.about-pups__frame { padding: 15px; position: relative; background: #efe4ce; border: 1px solid rgba(6,77,82,.25); box-shadow: 0 30px 80px rgba(41,53,44,.14); transform: rotate(-.55deg); }
+.about-pups__frame::before { content: ""; position: absolute; inset: 8px; z-index: 1; pointer-events: none; border: 1px solid rgba(216,140,0,.45); }
+.about-pups__frame img { width: 100%; aspect-ratio: 4 / 5; display: block; object-fit: cover; }
+.about-pups__frame > span { width: 58px; height: 58px; position: absolute; z-index: 2; right: 30px; bottom: 30px; display: grid; place-items: center; color: var(--cream); background: var(--ink); border-radius: 50%; font-family: var(--serif); font-size: 30px; }
+.about-pups__portrait figcaption { margin-top: 22px; padding: 0 8px; display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 25px; }
+.about-pups__portrait figcaption strong { color: var(--ember); font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; white-space: nowrap; }
+.about-pups__portrait figcaption p { margin: 0; color: #456765; font-family: var(--serif); font-size: 15px; line-height: 1.55; }
 
 .about-values { padding: 125px 6vw 145px; background: #efe4ce; border-bottom: 1px solid var(--line); }
 .about-values__heading { margin-bottom: 72px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(270px, .65fr); align-items: end; gap: 9vw; }
@@ -391,6 +404,9 @@ footer { padding: 82px 6vw 28px; text-align: center; color: var(--cream); backgr
   .about-owner { grid-template-columns: 1fr; }
   .about-owner__image { min-height: 540px; }
   .about-owner__image::after { background: linear-gradient(0deg, rgba(6,77,82,.35), transparent 35%); }
+  .about-pups { grid-template-columns: 1fr; gap: 72px; }
+  .about-pups__copy { max-width: 720px; }
+  .about-pups__portrait { width: min(100%, 650px); justify-self: center; }
   .about-values__heading { grid-template-columns: 1fr; gap: 28px; }
   .about-values__heading > p { max-width: 650px; }
   .about-values__grid { grid-template-columns: 1fr; border: 0; }
@@ -446,6 +462,13 @@ footer { padding: 82px 6vw 28px; text-align: center; color: var(--cream); backgr
   .about-owner__copy { padding: 88px 22px 96px; }
   .about-owner h2 { font-size: 50px; }
   .about-owner__copy > p:not(.eyebrow) { font-size: 17px; }
+  .about-pups { padding: 90px 22px 100px; gap: 55px; }
+  .about-pups h2 { font-size: 52px; }
+  .about-pups__copy > p:not(.eyebrow) { font-size: 17px; }
+  .about-pups__frame { padding: 10px; transform: none; }
+  .about-pups__frame::before { inset: 5px; }
+  .about-pups__frame > span { width: 48px; height: 48px; right: 20px; bottom: 20px; font-size: 25px; }
+  .about-pups__portrait figcaption { grid-template-columns: 1fr; gap: 7px; }
   .about-values { padding: 90px 22px 100px; }
   .about-values__heading { margin-bottom: 52px; }
   .about-values h2 { font-size: 51px; }

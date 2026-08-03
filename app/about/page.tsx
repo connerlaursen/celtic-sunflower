@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Our Story",
   description:
-    "Meet the heart behind The Celtic Sunflower, an independently owned gift and home shop in Ocean Shores, Washington.",
+    "Meet Pat Kelsey, the owner of The Celtic Sunflower, and her shop dogs Ziggy and Poppy in Ocean Shores, Washington.",
 };
 
 const values = [
@@ -48,8 +48,9 @@ export default function AboutPage() {
           <p className="eyebrow"><span>Our story</span></p>
           <h1 id="about-title">The heart behind<br /><em>the sunflower.</em></h1>
           <p>
-            An independently owned shop shaped by curiosity, warmth, and the
-            belief that everyday things should carry a little joy.
+            A woman-owned Ocean Shores shop shaped by a long-held dream,
+            heartfelt gratitude, and the belief that everyday things should
+            carry a little joy.
           </p>
           <a className="text-link text-link--borderless" href="#story">
             Come get acquainted <span aria-hidden="true">↓</span>
@@ -101,32 +102,75 @@ export default function AboutPage() {
       <section className="about-owner" aria-labelledby="about-owner-title">
         <div className="about-owner__image">
           <img
-            src="/gallery/shop-interior-wide.webp"
-            alt="A wide view of the colorful, gift-filled interior of The Celtic Sunflower"
-            width="1800"
-            height="1350"
+            src="/about/pat-kelsey.jpg"
+            alt="Pat Kelsey, owner of The Celtic Sunflower, smiling inside her shop"
+            width="1080"
+            height="1351"
             loading="lazy"
           />
-          <span aria-hidden="true">rooted in wonder<br />gathered with care</span>
+          <span aria-hidden="true">dreamed with heart<br />grown with gratitude</span>
         </div>
         <div className="about-owner__copy">
-          <p className="eyebrow"><span>Meet the shopkeeper</span></p>
-          <h2 id="about-owner-title">Curated by a real person,<br /><em>with real joy.</em></h2>
+          <p className="eyebrow"><span>Meet Pat Kelsey</span></p>
+          <h2 id="about-owner-title">A long-held dream,<br /><em>finally in bloom.</em></h2>
           <p>
-            Behind every shelf is an owner who notices the little things—the
-            shape of a mug, the story of a maker, the way one thoughtful object
-            can change the feeling of a room.
+            My husband, Bob, and I have called Ocean Shores home full time
+            since 2016. I dreamed of opening a shop that same year, but life
+            led me to a regular nine-to-five first. After retiring last year,
+            I finally opened The Celtic Sunflower in October.
           </p>
           <p>
-            Each collection is brought together with an eye for beauty and a
-            fondness for the unexpected. Whenever possible, the shop celebrates
-            women entrepreneurs and small-batch makers whose care can be felt in
-            the things they create.
+            The quieter winter months gave me room to ease into proprietorship.
+            Owning a business has a learning curve, but it has been exciting and
+            fun—made possible by the support of Bob, our family and friends, and
+            an Ocean Shores business community that welcomed me with open arms.
+          </p>
+          <p>
+            Most of all, I am grateful to every customer who has shopped here,
+            shared kind feedback, and helped this little dream grow. That sense
+            of community guides what I carry, too: whenever I can, I choose
+            small-batch goods from talented women makers and women-led
+            businesses, so every purchase can help another dream take root.
           </p>
           <blockquote>
-            “Turning homes into havens, one gift at a time.”
+            “To everyone who has supported this little shop: I love and
+            appreciate you all.”
           </blockquote>
         </div>
+      </section>
+
+      <section className="about-pups" aria-labelledby="about-pups-title">
+        <div className="about-pups__copy">
+          <p className="eyebrow"><span>The welcoming committee</span></p>
+          <h2 id="about-pups-title">Meet Ziggy<br />&amp; <em>Poppy.</em></h2>
+          <p>
+            Pat&apos;s Yorkies are her constant companions and the shop&apos;s
+            unofficial greeters. Ziggy and Poppy are often nearby while Pat
+            tends the shelves, keeps an eye out for new treasures, and welcomes
+            visitors through the bright blue door.
+          </p>
+          <p>
+            If they are in for the day, you may spot the pair supervising the
+            shop—or simply adding a little extra personality to the treasure
+            hunt.
+          </p>
+        </div>
+        <figure className="about-pups__portrait">
+          <div className="about-pups__frame">
+            <img
+              src="/about/ziggy-poppy.jpg"
+              alt="Ziggy and Poppy, Pat's two Yorkies, sitting together inside The Celtic Sunflower"
+              width="1080"
+              height="1351"
+              loading="lazy"
+            />
+            <span aria-hidden="true">☾</span>
+          </div>
+          <figcaption>
+            <strong>Ziggy &amp; Poppy</strong>
+            <p>Shop dogs, faithful companions, and professional charmers.</p>
+          </figcaption>
+        </figure>
       </section>
 
       <section className="about-values" aria-labelledby="about-values-title">
