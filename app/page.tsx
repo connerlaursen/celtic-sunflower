@@ -85,7 +85,6 @@ export default async function Home() {
             <a className="text-link text-link--borderless" href="#visit">Today&apos;s hours <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <p className="hero__motto">Turning homes into havens, one gift at a time</p>
         <div className="hero__scroll" aria-hidden="true"><span>Scroll to explore</span><i /></div>
       </section>
 
@@ -106,7 +105,6 @@ export default async function Home() {
             <p className="eyebrow"><span>On our shelves</span></p>
             <h2 id="finds-title">Things with a little <em>story</em> in them.</h2>
           </div>
-          <p>New treasures drift in often. The delight is in never quite knowing what you&apos;ll find.</p>
         </div>
         <div className="finds-grid">
           {finds.map((item) => {
