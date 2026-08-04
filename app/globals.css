@@ -140,7 +140,7 @@ button, input, textarea { font: inherit; }
 .find-card:hover { background: rgba(251,247,237,.5); transform: translateY(-6px); }
 .find-card--link { padding-bottom: 74px; cursor: pointer; }
 .find-card--link:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; background: rgba(251,247,237,.5); transform: translateY(-6px); }
-.find-card__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 80px; font-size: 11px; letter-spacing: .15em; }
+.find-card__top { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 80px; }
 .find-card__top i { color: var(--gold); font-family: Georgia, serif; font-size: 31px; font-style: normal; }
 .mini-label { margin: 0 0 10px; color: var(--ember); text-transform: uppercase; letter-spacing: .2em; font-size: 10px; font-weight: 600; }
 .find-card h3 { margin: 0 0 16px; font-family: var(--display); font-size: clamp(31px, 3vw, 44px); font-weight: 400; }

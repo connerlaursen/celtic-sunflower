@@ -11,25 +11,22 @@ export const metadata: Metadata = {
 
 const finds = [
   {
-    number: "01",
-    eyebrow: "For the nest",
-    title: "Storied homewares",
-    text: "Warm, useful pieces with patina, personality, and a little something unexpected.",
+    eyebrow: "Shop from anywhere",
+    title: "The online shop",
+    text: "Browse gifts, homewares, and small-batch finds available through our Square storefront.",
     symbol: "✦",
     href: "https://thecelticsunflower.square.site/",
-    cta: "Shop the storefront",
+    cta: "Shop online",
   },
   {
-    number: "02",
-    eyebrow: "For your people",
-    title: "Gifts with heart",
-    text: "Thoughtful finds for birthdays, thank-yous, fresh starts, and just-because days.",
+    eyebrow: "See inside",
+    title: "The shop gallery",
+    text: "Explore photographs of our Ocean Shores storefront, colorful shelves, and ever-changing collection.",
     symbol: "❋",
     href: "/gallery",
-    cta: "Visit the gallery",
+    cta: "View the gallery",
   },
   {
-    number: "03",
     eyebrow: "Behind the sunflower",
     title: "Our story",
     text: "Meet the heart behind the shop and discover the care woven into every shelf.",
@@ -111,7 +108,6 @@ export default async function Home() {
             const content = (
               <>
                 <div className="find-card__top">
-                  <span>{item.number}</span>
                   <i aria-hidden="true">{item.symbol}</i>
                 </div>
                 <p className="mini-label">{item.eyebrow}</p>
@@ -130,13 +126,13 @@ export default async function Home() {
               <a
                 className="find-card find-card--link"
                 href={item.href}
-                key={item.number}
+                key={item.href}
                 aria-label={`${item.cta}: ${item.title}`}
               >
                 {content}
               </a>
             ) : (
-              <article className="find-card" key={item.number}>{content}</article>
+              <article className="find-card" key={item.title}>{content}</article>
             );
           })}
         </div>
