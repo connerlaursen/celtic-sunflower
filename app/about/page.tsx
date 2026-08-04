@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Our Story",
@@ -11,13 +10,12 @@ export default function AboutPage() {
   return (
     <main className="about-page">
       <header className="site-header">
-        <Link className="wordmark" href="/" aria-label="The Celtic Sunflower home">
+        <a className="wordmark" href="/" aria-label="The Celtic Sunflower home">
           <img src="/logo-wordmark-teal.png" alt="" aria-hidden="true" />
-        </Link>
+        </a>
         <nav aria-label="About page navigation">
-          <Link href="/">Home</Link>
-          <Link href="/gallery">Gallery</Link>
-          <Link href="/#visit">Come visit</Link>
+          <a href="/">Home</a>
+          <a href="/#visit">Come visit</a>
         </nav>
       </header>
 
@@ -120,7 +118,7 @@ export default function AboutPage() {
         <div className="footer__bottom">
           <span>Ocean Shores, Washington</span>
           <span>Made with warmth &amp; a little wonder</span>
-          <Link href="/admin" aria-label="Shopkeeper admin">Shopkeeper</Link>
+          <a href="/admin" aria-label="Shopkeeper admin">Shopkeeper</a>
         </div>
       </footer>
     </main>

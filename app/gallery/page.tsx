@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Gallery | The Celtic Sunflower",
@@ -86,12 +85,12 @@ export default function GalleryPage() {
   return (
     <main className="gallery-page">
       <header className="site-header">
-        <Link className="wordmark" href="/" aria-label="The Celtic Sunflower home">
+        <a className="wordmark" href="/" aria-label="The Celtic Sunflower home">
           <img src="/logo-wordmark-teal.png" alt="" aria-hidden="true" />
-        </Link>
+        </a>
         <nav aria-label="Gallery navigation">
-          <Link href="/">Home</Link>
-          <Link href="/#visit">Come visit</Link>
+          <a href="/">Home</a>
+          <a href="/#visit">Come visit</a>
         </nav>
       </header>
 
@@ -215,8 +214,8 @@ export default function GalleryPage() {
           home finds, and wonderful surprises gathered from makers near and far.
         </p>
         <div className="gallery-growing__actions">
-          <Link className="button button--primary" href="/">Return home <span aria-hidden="true">←</span></Link>
-          <Link className="text-link text-link--borderless" href="/#visit">Plan a visit <span aria-hidden="true">↗</span></Link>
+          <a className="button button--primary" href="/">Return home <span aria-hidden="true">←</span></a>
+          <a className="text-link text-link--borderless" href="/#visit">Plan a visit <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
@@ -237,7 +236,7 @@ export default function GalleryPage() {
         <div className="footer__bottom">
           <span>Ocean Shores, Washington</span>
           <span>Made with warmth &amp; a little wonder</span>
-          <Link href="/admin" aria-label="Shopkeeper admin">Shopkeeper</Link>
+          <a href="/admin" aria-label="Shopkeeper admin">Shopkeeper</a>
         </div>
       </footer>
     </main>
