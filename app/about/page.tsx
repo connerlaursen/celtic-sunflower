@@ -74,9 +74,10 @@ export default function AboutPage() {
           <h2 id="about-pups-title">Meet Ziggy<br />&amp; <em>Poppy.</em></h2>
           <p>
             Pat&apos;s Yorkies are her constant companions and the shop&apos;s
-            unofficial greeters. Ziggy and Poppy are often nearby while Pat
-            tends the shelves, keeps an eye out for new treasures, and welcomes
-            visitors through the bright blue door.
+            unofficial greeters. Poppy is the reddish-colored girl, and Ziggy
+            is the gray boy; both are often nearby while Pat tends the shelves,
+            keeps an eye out for new treasures, and welcomes visitors through
+            the bright blue door.
           </p>
           <p>
             If they are in for the day, you may spot the pair supervising the
