@@ -20,7 +20,7 @@ const finds = [
   },
   {
     eyebrow: "See inside",
-    title: "The shop gallery",
+    title: "The photo gallery",
     text: "Explore photographs of our Ocean Shores storefront, colorful shelves, and ever-changing collection.",
     symbol: "❋",
     href: "/gallery",
