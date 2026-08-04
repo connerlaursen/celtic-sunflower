@@ -140,28 +140,6 @@ export default function GalleryPage() {
               <p>The bright blue shop at The Boardwalk Shops in Ocean Shores, Washington.</p>
             </figcaption>
           </figure>
-
-          <figure className="gallery-feature gallery-feature--secondary">
-            <a
-              className="gallery-feature__frame"
-              href="/gallery/storefront-boardwalk.webp"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="View the boardwalk entrance to The Celtic Sunflower full size"
-            >
-              <img
-                src="/gallery/storefront-boardwalk.webp"
-                alt="The open entrance to The Celtic Sunflower along the sunny boardwalk"
-                width="1350"
-                height="1800"
-                decoding="async"
-              />
-            </a>
-            <figcaption>
-              <span>Come on in</span>
-              <p>Follow the boardwalk to a shop full of color, character, and unexpected finds.</p>
-            </figcaption>
-          </figure>
         </div>
       </section>
 

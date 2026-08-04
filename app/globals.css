@@ -322,11 +322,9 @@ footer { padding: 68px 6vw 24px; text-align: center; color: var(--cream); backgr
 .gallery-showcase__intro { max-width: 470px; }
 .gallery-showcase__intro h2 { font-size: clamp(54px, 5.4vw, 82px); }
 .gallery-showcase__intro > p:last-child { margin: 32px 0 0; color: #456765; font-family: var(--serif); font-size: 18px; line-height: 1.7; }
-.gallery-storefronts { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: start; gap: clamp(20px, 2.4vw, 38px); }
+.gallery-storefronts { width: 100%; max-width: 610px; justify-self: center; }
 .gallery-feature { margin: 0; }
-.gallery-feature--secondary { margin-top: clamp(55px, 7vw, 105px); }
 .gallery-feature__frame { padding: 14px; position: relative; display: block; overflow: hidden; background: var(--paper); border: 1px solid rgba(6,77,82,.25); box-shadow: 0 30px 80px rgba(41,53,44,.16); text-decoration: none; transform: rotate(-.45deg); }
-.gallery-feature--secondary .gallery-feature__frame { transform: rotate(.75deg); }
 .gallery-feature__frame::before { content: ""; position: absolute; inset: 8px; z-index: 1; pointer-events: none; border: 1px solid rgba(216,140,0,.42); }
 .gallery-feature img { width: 100%; aspect-ratio: 3 / 4; display: block; object-fit: cover; transition: transform .45s ease; }
 .gallery-feature__frame:hover img, .gallery-feature__frame:focus-visible img { transform: scale(1.015); }
@@ -402,7 +400,7 @@ footer { padding: 68px 6vw 24px; text-align: center; color: var(--cream); backgr
   .location-card { min-height: 390px; }
   .gallery-showcase { grid-template-columns: 1fr; }
   .gallery-showcase__intro { max-width: 680px; }
-  .gallery-storefronts { width: 100%; max-width: 880px; justify-self: center; }
+  .gallery-storefronts { max-width: 650px; }
   .gallery-feature { width: 100%; justify-self: center; }
   .gallery-collection__heading { grid-template-columns: 1fr; align-items: start; gap: 30px; }
   .gallery-collection__heading > p { max-width: 680px; }
@@ -509,10 +507,7 @@ footer { padding: 68px 6vw 24px; text-align: center; color: var(--cream); backgr
   .gallery-showcase { padding: 70px 22px 80px; gap: 46px; }
   .gallery-showcase__intro h2 { font-size: 51px; }
   .gallery-showcase__intro > p:last-child { font-size: 17px; }
-  .gallery-storefronts { grid-template-columns: 1fr; gap: 48px; }
-  .gallery-feature--secondary { margin-top: 0; }
   .gallery-feature__frame { padding: 10px; transform: none; }
-  .gallery-feature--secondary .gallery-feature__frame { transform: none; }
   .gallery-feature__frame::before { inset: 5px; }
   .gallery-feature figcaption { grid-template-columns: 1fr; gap: 7px; }
   .gallery-collection { padding: 72px 18px 54px; }
