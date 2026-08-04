@@ -45,15 +45,15 @@ export default function AboutPage() {
             My name is Pat Kelsey. My husband, Bob, and I have called Ocean
             Shores home full time since 2016. I dreamed of opening a store that
             same year, but life led me to a regular nine-to-five first. After
-            retiring last year, I finally opened The Celtic Sunflower in
-            October.
+            retiring in 2022, I finally opened The Celtic Sunflower that
+            October in its first location.
           </p>
           <p>
-            The quieter winter months gave me room to ease into proprietorship.
-            Owning a business has a learning curve, but it has been exciting and
-            fun. I could not do it without Bob, our family and friends, the Ocean
-            Shores business community that welcomed me, and every customer who
-            has shopped here and shared kind feedback.
+            In February 2025, the shop found its current colorful home. Owning
+            a business has a learning curve, but it has been exciting and fun. I
+            could not do it without Bob, our family and friends, the Ocean Shores
+            business community that welcomed me, and every customer who has
+            shopped here and shared kind feedback.
           </p>
           <p>
             Welcome to a haven of thoughtfully curated treasures—cards, teas,
