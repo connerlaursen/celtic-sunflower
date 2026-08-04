@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -12,8 +12,8 @@
   --paper: #fbf7ed;
   --paper-deep: #eee2cc;
   --line: rgba(6, 77, 82, 0.22);
-  --serif: "Italiana", "Iowan Old Style", "Baskerville", Georgia, serif;
-  --sans: "DM Sans", "Helvetica Neue", sans-serif;
+  --serif: "Fraunces", "Iowan Old Style", "Baskerville", Georgia, serif;
+  --sans: "Fraunces", "Iowan Old Style", "Baskerville", Georgia, serif;
 }
 
 * { box-sizing: border-box; }
@@ -23,6 +23,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   font-family: var(--sans);
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
 body::before {
