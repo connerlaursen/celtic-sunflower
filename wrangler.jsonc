@@ -32,7 +32,9 @@
     }
   ],
   "vars": {
-    "ADMIN_EMAILS": "thecelticsunflower@gmail.com,connerlaursenk@gmail.com"
+    "ADMIN_EMAILS": "thecelticsunflower@gmail.com,connerlaursenk@gmail.com",
+    "TEAM_DOMAIN": "https://calm-night-8df4.cloudflareaccess.com",
+    "POLICY_AUD": "98099541424e89e843801320d5ea07a54d26d51fa4699bb7cef1367019a46262"
   },
   "observability": {
     "enabled": true
