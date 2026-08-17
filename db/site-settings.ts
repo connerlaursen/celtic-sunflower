@@ -30,12 +30,12 @@ type SettingsRow = {
 };
 
 export const DEFAULT_HOURS: DayHours[] = [
-  { day: "Monday", value: "10:00 AM – 5:00 PM" },
-  { day: "Tuesday", value: "10:00 AM – 5:00 PM" },
-  { day: "Wednesday", value: "10:00 AM – 5:00 PM" },
-  { day: "Thursday", value: "10:00 AM – 5:00 PM" },
-  { day: "Friday", value: "10:00 AM – 5:00 PM" },
-  { day: "Saturday", value: "10:00 AM – 5:00 PM" },
+  { day: "Monday", value: "11:00 AM – 4:00 PM" },
+  { day: "Tuesday", value: "11:00 AM – 4:00 PM" },
+  { day: "Wednesday", value: "11:00 AM – 4:00 PM" },
+  { day: "Thursday", value: "11:00 AM – 4.:00 PM" },
+  { day: "Friday", value: "11:00 AM – 5:00 PM" },
+  { day: "Saturday", value: "11:00AM – 5:00 PM" },
   { day: "Sunday", value: "11:00 AM – 4:00 PM" },
 ];
 
@@ -59,7 +59,7 @@ async function getBinding() {
       (id, hours, is_closed, closed_message, reopens_note)
      VALUES (?, ?, ?, ?, ?)`,
   )
-    .bind(1, JSON.stringify(DEFAULT_HOURS), 0, "The shop is closed today.", "")
+    .bind(1, JSON.stringify(DEFAULT_HOURS), 0, "The shop is closed today.", "We will be back tomorrow!")
     .run();
   return env.DB;
 }
@@ -106,7 +106,7 @@ export async function getPublicSettings(): Promise<PublicSettings> {
       hours: DEFAULT_HOURS,
       isClosed: false,
       closedMessage: "The shop is closed today.",
-      reopensNote: "",
+      reopensNote: "We will be back tomorrow!",
       updatedAt: "",
     };
   }
@@ -122,14 +122,7 @@ function configuredAdminEmails() {
 
 export async function isAdmin(email: string) {
   const normalizedEmail = email.trim().toLowerCase();
-  if (configuredAdminEmails().includes(normalizedEmail)) return true;
-
-  // Preserve the account that originally set up the shopkeeper desk as a backup.
-  const db = await getBinding();
-  const row = await db.prepare("SELECT owner_email FROM site_settings WHERE id = ?")
-    .bind(1)
-    .first<{ owner_email: string | null }>();
-  return row?.owner_email?.trim().toLowerCase() === normalizedEmail;
+  return configuredAdminEmails().includes(normalizedEmail);
 }
 
 export async function updateSettings(input: {

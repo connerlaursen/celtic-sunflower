@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "the-celtic-sunflower",
+  "main": "vinext/server/fetch-handler",
+  "compatibility_date": "2026-08-16",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist/client"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "the-celtic-sunflower",
+      "database_id": "6fa9aeb5-4240-4ade-8714-75995cbb36f7",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "vars": {
+    "ADMIN_EMAILS": "thecelticsunflower@gmail.com,connerlaursenk@gmail.com"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
