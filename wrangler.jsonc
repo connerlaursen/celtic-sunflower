@@ -2,6 +2,21 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "the-celtic-sunflower",
   "main": "vinext/server/fetch-handler",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "thecelticsunflower.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.thecelticsunflower.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "preview.thecelticsunflower.com",
+      "custom_domain": true
+    }
+  ],
   "compatibility_date": "2026-08-16",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
