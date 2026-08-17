@@ -1,0 +1,42 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "the-celtic-sunflower",
+  "main": "vinext/server/fetch-handler",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "thecelticsunflower.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.thecelticsunflower.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "preview.thecelticsunflower.com",
+      "custom_domain": true
+    }
+  ],
+  "compatibility_date": "2026-08-16",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist/client"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "the-celtic-sunflower",
+      "database_id": "6fa9aeb5-4240-4ade-8714-75995cbb36f7",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "vars": {
+    "ADMIN_EMAILS": "thecelticsunflower@gmail.com,connerlaursenk@gmail.com",
+    "TEAM_DOMAIN": "https://calm-night-8df4.cloudflareaccess.com",
+    "POLICY_AUD": "98099541424e89e843801320d5ea07a54d26d51fa4699bb7cef1367019a46262"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

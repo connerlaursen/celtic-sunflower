@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { chatGPTSignOutPath, requireChatGPTUser } from "../chatgpt-auth";
+import { getCloudflareAccessUser } from "../cloudflare-access";
 import { getPublicSettings, isAdmin } from "../../db/site-settings";
 import { AdminPanel } from "./AdminPanel";
 
@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminPage() {
-  const user = await requireChatGPTUser("/admin");
-  const authorized = await isAdmin(user.email);
+  const user = await getCloudflareAccessUser();
+  const authorized = user ? await isAdmin(user.email) : false;
   const settings = await getPublicSettings();
 
   return (
@@ -22,8 +22,8 @@ export default async function AdminPage() {
           <img src="/logo-wordmark-teal.png" alt="" aria-hidden="true" />
         </a>
         <div className="admin-user">
-          <span>{user.displayName}</span>
-          <a href={chatGPTSignOutPath("/")}>Sign out</a>
+          <span>{user?.displayName ?? "Shopkeeper"}</span>
+          {user ? <a href="/cdn-cgi/access/logout">Sign out</a> : null}
         </div>
       </div>
       <div className="admin-wrap">
@@ -31,13 +31,15 @@ export default async function AdminPage() {
           <h1>Shopkeeper<br /><em>desk.</em></h1>
           <p>Keep the weekly hours current, or turn on a clear closure notice before weather, holidays, or a well-earned day away.</p>
         </div>
-        {authorized ? (
+        {user && authorized ? (
           <AdminPanel initialSettings={settings} />
         ) : (
           <section className="admin-panel">
             <div className="admin-section" style={{ gridColumn: "1 / -1" }}>
-              <h2>This account does not have shopkeeper access.</h2>
-              <p>Sign in with an account on the shopkeeper access list to change the public site.</p>
+              <h2>{user ? "This account does not have shopkeeper access." : "Shopkeeper sign-in is required."}</h2>
+              <p>{user
+                ? "Sign in with an account on the shopkeeper access list to change the public site."
+                : "Cloudflare Access protects this page. Use one of the two approved shopkeeper email addresses."}</p>
               <a className="text-link" href="/">Return to the shop</a>
             </div>
           </section>

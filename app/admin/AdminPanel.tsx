@@ -23,7 +23,7 @@ export function AdminPanel({ initialSettings }: { initialSettings: PublicSetting
     setStatus("");
     setError(false);
     try {
-      const response = await fetch("/api/shop", {
+      const response = await fetch("/admin/api/shop", {
         method: "PATCH",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ hours, isClosed, closedMessage, reopensNote }),

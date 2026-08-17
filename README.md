@@ -1,98 +1,46 @@
-# vinext-starter
+# The Celtic Sunflower
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+The public website for The Celtic Sunflower, an independent gift shop in Ocean
+Shores, Washington. The site includes responsive home, gallery, and about pages,
+plus a protected shopkeeper area for changing store hours and the closure banner.
 
-## Prerequisites
+## Technology
 
-- Node.js `>=22.13.0`
+- Next.js-compatible React UI powered by [vinext](https://github.com/cloudflare/vinext)
+- TypeScript and CSS
+- Cloudflare Workers and Workers Assets
+- Cloudflare D1 for editable shop settings
+- Cloudflare Access one-time PIN authentication for `/admin`
 
-## Quick Start
+## Local development
+
+Node.js `>=22.13.0` is required.
 
 ```bash
 npm install
 npm run dev
-npm run build
 ```
 
-This starter does not use `wrangler.jsonc`.
+Copy `.env.example` to `.env.local` and provide the Cloudflare Access values when
+testing authenticated shopkeeper routes. The two authorized shopkeeper emails
+are configured in `ADMIN_EMAILS`.
 
-## Included Shape
+## Validation and deployment
 
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
-
-## Workspace Auth Headers
-
-OpenAI workspace sites can read the current user's email from
-`oai-authenticated-user-email`.
-
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
+```bash
+npm test
+npm run deploy
 ```
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+`wrangler.jsonc` defines the Worker, static assets, D1 binding, and non-secret
+environment variables. Before enabling the shopkeeper page, create a Cloudflare
+Access self-hosted application for `thecelticsunflower.com/admin*`, allow only
+the two shopkeeper email addresses, and add these Worker variables:
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
+- `TEAM_DOMAIN`: the Access team domain, such as
+  `https://example.cloudflareaccess.com`
+- `POLICY_AUD`: the Access application's audience tag
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
-
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
-
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
-
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
-
-## Useful Commands
-
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
-
-## Learn More
-
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+The application validates the Access JWT and repeats the email allowlist check
+on the server before accepting changes. Public visitors can read store settings
+from `/api/shop`; writes use the protected `/admin/api/shop` route.
